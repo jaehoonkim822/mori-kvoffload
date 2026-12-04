@@ -212,8 +212,8 @@ else()
   )
   message(STATUS "CMAKE_CUDA_ARCHITECTURES: ${CMAKE_CUDA_ARCHITECTURES}")
 
-  project(mori LANGUAGES CUDA CXX C)
-  find_package(CUDAToolkit REQUIRED)
+  project(mori LANGUAGES CXX C)  # kv-offload CPU 전용 빌드: CUDA 언어 요구를 뺀다
+  # find_package(CUDAToolkit REQUIRED)  # kv-offload CPU 전용
   set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -expt-relaxed-constexpr")
 endif()
 

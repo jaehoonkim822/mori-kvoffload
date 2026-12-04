@@ -101,7 +101,7 @@ set(UMBP_CORE_SRCS
     local/tiers/segment/segment_writer.cpp
     local/tiers/tier_backend.cpp
     local/tiers/host_registration.cpp
-    local/tiers/device_gather.hip
+    local/tiers/device_gather_stub.cpp
     local/host_mem_allocator.cpp
     local/tiers/ssd_tier.cpp
     local/tiers/sharded_ssd_tier.cpp
