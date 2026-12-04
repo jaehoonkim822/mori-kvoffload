@@ -1064,6 +1064,19 @@ class StandaloneServer::Impl final : public ::umbp::UMBPStandalone::Service {
     return grpc::Status::OK;
   }
 
+  // kv-offload: 키를 모든 매체에서 버린다. 읽기 임대 중인 사본은 PeerPool이 남긴다.
+  grpc::Status BatchRemove(grpc::ServerContext*, const ::umbp::BatchKeysRequest* request,
+                           ::umbp::CountResponse* response) override {
+    std::vector<std::string> keys(request->keys().begin(), request->keys().end());
+    DataPathLock lock(client_mu_, LookupLocking());
+    if (shutdown_.load()) {
+      response->set_count(0);
+      return grpc::Status::OK;
+    }
+    response->set_count(client_->BatchRemove(keys));
+    return grpc::Status::OK;
+  }
+
   grpc::Status Clear(grpc::ServerContext*, const ::umbp::Empty*,
                      ::umbp::BoolResponse* response) override {
     std::unique_lock<std::shared_mutex> lock(client_mu_);

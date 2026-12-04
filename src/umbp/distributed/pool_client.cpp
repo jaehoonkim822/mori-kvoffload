@@ -5323,6 +5323,15 @@ std::vector<bool> PoolClient::BatchExists(const std::vector<std::string>& keys) 
   return out;
 }
 
+size_t PoolClient::BatchRemove(const std::vector<std::string>& keys) {
+  if (!initialized_ || keys.empty() || default_pool_ == nullptr) return 0;
+  size_t freed = 0;
+  for (const auto& r : default_pool_->Evict(keys, PoolEvictMode::kDiscard)) {
+    if (r.outcome == PoolEvictOutcome::kFreed) ++freed;
+  }
+  return freed;
+}
+
 size_t PoolClient::BatchTouch(const std::vector<std::string>& keys) {
   if (!initialized_ || keys.empty() || default_pool_ == nullptr) return 0;
   // In the master eviction modes victims follow the master's recency, which

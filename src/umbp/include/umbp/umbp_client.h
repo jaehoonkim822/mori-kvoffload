@@ -148,6 +148,9 @@ class IUMBPClient {
   /// counted each time: 0 where no medium here moves them (DRAM in the
   /// `master` mode), or from an older server.
   virtual size_t BatchTouch(const std::vector<std::string>& /*keys*/) { return 0; }
+  /// kv-offload(2026-12-03): 키를 모든 매체에서 버린다(DRAM에서 SSD로 내리지 않는다). 버린 사본 수를 돌려준다.
+  /// 읽기 임대·고정 중인 사본은 버리지 않는다(PeerPool::Evict kDiscard).
+  virtual size_t BatchRemove(const std::vector<std::string>& /*keys*/) { return 0; }
 
   // ---- Lifecycle ----
 

@@ -19,6 +19,8 @@ service UMBPStandalone {
   rpc BatchPrefetch(BatchKeysRequest) returns (CountResponse);
   // IUMBPClient::BatchTouch; a server without it answers UNIMPLEMENTED.
   rpc BatchTouch(BatchKeysRequest) returns (CountResponse);
+  // kv-offload(2026-12-03): IUMBPClient::BatchRemove — 키를 모든 매체에서 버린다(아래 계층으로 내리지 않는다).
+  rpc BatchRemove(BatchKeysRequest) returns (CountResponse);
 
   rpc Clear(Empty) returns (BoolResponse);
   rpc Flush(Empty) returns (BoolResponse);

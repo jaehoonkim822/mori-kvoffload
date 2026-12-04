@@ -354,6 +354,11 @@ size_t DistributedClient::BatchExistsConsecutive(const std::vector<std::string>&
   return call.Result(keys.size());
 }
 
+size_t DistributedClient::BatchRemove(const std::vector<std::string>& keys) {
+  if (pool_client_ == nullptr) return 0;
+  return pool_client_->BatchRemove(keys);
+}
+
 size_t DistributedClient::BatchTouch(const std::vector<std::string>& keys) {
   if (closing_ || keys.empty()) return 0;
   std::shared_lock lk(op_mutex_);

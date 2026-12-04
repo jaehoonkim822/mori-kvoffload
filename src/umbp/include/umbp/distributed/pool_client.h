@@ -218,6 +218,8 @@ class PoolClient {
   // node's media.  In the master eviction modes the keys also join the local
   // reads reported to the master.  Never contacts another peer.
   size_t BatchTouch(const std::vector<std::string>& keys);
+  // kv-offload: 이 노드의 모든 매체에서 키를 버린다(PeerPool::Evict kDiscard). 버린 사본 수.
+  size_t BatchRemove(const std::vector<std::string>& keys);
 
   MasterClient& Master();
 
